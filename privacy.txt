@@ -1,0 +1,24 @@
+PRIVACY POLICY
+Audio Stream Source
+Copyright (C) 2026 The Audio Stream Source Contributors
+
+1. ZERO DEVELOPER OR REMOTE DATA COLLECTION
+Audio Stream Source collects ZERO personal or non-personal data. The Software does not include analytics, telemetry, crash reporting, advertising SDKs, tracking identifiers, remote logging, or developer-operated external servers. No information is ever sent to any contributor, developer, or third-party data collector.
+
+2. NO ACCOUNTS OR CLOUD SERVERS
+The Software requires no user account, registration, sign-in, or cloud backend. Core streaming functionality operates locally on your device and, when explicitly enabled by you, across your local area network (LAN).
+
+3. USER-DIRECTED LOCAL & LAN ACTIONS
+- When you explicitly tap Share, Copy, Open in local client app, or connect a receiver, connection credentials (such as the connection URI, stream URL, TLS pin, or bearer token) or live audio are sent only to the local app, clipboard, or network peer you choose.
+- When you explicitly tap "Install Shizuku" (or when Shizuku is not installed), Android opens the Shizuku listing in your app store or the Shizuku download page in your browser.
+- Audio Stream Source communicates with the local Shizuku service installed on your device solely to start, inspect, rotate, stop, and erase credentials for the local shell audio capture process.
+
+4. EPHEMERAL REAL-TIME AUDIO PROCESSING
+- Live audio captured while a client is actively connected exists ONLY transiently in volatile memory (RAM) within bounded ring buffers for immediate delivery to the local (127.0.0.1) or LAN (0.0.0.0) client you connect.
+- Audio is NEVER recorded, written to disk, stored in persistent files, or uploaded to external servers.
+- When no client is actively streaming, no audio capture session is kept open.
+
+5. LOCAL CREDENTIALS, PREFERENCES & ERASURE
+- Self-signed EC P-256 TLS keys (key.pk8), certificates (cert.der), 48-character bearer tokens (token), PID metadata (server.pid), and startup logs (server.log) are generated exclusively on your device and stored locally in /data/local/tmp/pcm-https-source (0700 directory / 0600 files), owned by the Android shell user (UID 2000).
+- UI selections (network listen mode, protocol mode, audio format, cleartext HTTP rotation flag, and notice acknowledgements) are stored exclusively on-device in private app SharedPreferences (android:allowBackup="false").
+- Erasing credentials vs. app preferences: Because /data/local/tmp/pcm-https-source is owned by the Android shell user (UID 2000), Android Settings -> Clear Storage and app uninstallation clear UI preferences only and do not remove shell-owned credential files. To stop the server and erase TLS keys, certificates, tokens, PID records, and logs before finishing or uninstalling, tap "Stop & erase credentials" inside the app (or rotate credentials at any time using "Rotate TLS key & token").
